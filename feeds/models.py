@@ -37,6 +37,11 @@ class FeedEntry(models.Model):
     published_at = models.DateTimeField()
     title = models.CharField(max_length=500)
     body = models.TextField()
-    read = models.DateTimeField(null=True)
+    read = models.BooleanField(default=False)
 
     tags = models.ManyToManyField(Tag, related_name='entries')
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['read', 'created_at'])
+        ]
