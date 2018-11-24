@@ -1,4 +1,9 @@
+from datetime import datetime
+from time import mktime
+import pytz
+
 from django.db import models
+from django.utils.timezone import now
 
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
@@ -45,3 +50,36 @@ class FeedEntry(models.Model):
         indexes = [
             models.Index(fields=['read', 'created_at'])
         ]
+
+
+def as_dt(structtime):
+    dt = datetime.fromtimestamp(mktime(structtime))
+    return pytz.utc.localize(dt)
+
+def entry_body(fpe):
+    if 'content' not in fpe:
+        return ''
+
+    for content_version in fpe.content:
+        if content_version.type == 'text/html':
+            return content_version.value
+
+    return ''
+
+def create_from_fp_entry(feed, fpe):
+    entry_ts = now()
+    if 'updated_parsed' in fpe:
+        entry_ts = as_dt(fpe.updated_parsed)
+
+    fe = FeedEntry(
+        feed=feed,
+        url=fpe.link,
+        title=fpe.title,
+        published_at=entry_ts,
+        body=entry_body(fpe),
+    )
+
+    fe.full_clean()
+    fe.save()
+
+    return fe
