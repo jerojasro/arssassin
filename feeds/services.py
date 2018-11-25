@@ -16,5 +16,5 @@ def update_feed(feed):
         if fp_entry.link in already_seen_entry_urls:
             continue
         create_from_fp_entry(feed, fp_entry)
-    fp_feed.last_checked_at = now()
-    fp_feed.save()
+    feed.last_checked_at = now()
+    feed.save()

@@ -1,25 +1,41 @@
 {% extends "base.html" %}
+{% load humanize %}
 
 {% block title %}{{ feed.name }}{% endblock %}
 
 {% block content %}
-<div class="accordion" id="accordionExample">
-{% for entry in object_list %}
-  <div class="card">
-    <div class="card-header" id="heading{{entry.id}}">
-      <h5 class="mb-0">
-        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse{{entry.id}}" aria-expanded="true" aria-controls="collapse{{entry.id}}">
-            {{entry.title}}
-        </button>
-      </h5>
+<div class="row justify-content-md-center">
+    <div class="col-md-8">
+        {{feed.name}}, last update: {{feed.last_checked_at|naturaltime}}
     </div>
+    <div class="col-md-4">
+        <form method="POST" action="{% url 'refresh-feed' feed.id %}">
+             {% csrf_token %}
+            <input type="submit" class="btn" value="Update"/>
+        </form>
+    </div>
+</div>
+<div class="row justify-content-md-center">
+    <div class="col">
+        <div class="accordion" id="accordionExample">
+            {% for entry in object_list %}
+            <div class="card {% if not entry.read %}unread-entry{% endif %}">
+                <div class="card-header" id="heading{{entry.id}}">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapse{{entry.id}}" aria-expanded="true" aria-controls="collapse{{entry.id}}">
+                            {{entry.title}}
+                        </button>
+                    </h5>
+                </div>
 
-    <div id="collapse{{entry.id}}" class="collapse" aria-labelledby="heading{{entry.id}}" data-parent="#accordionExample">
-      <div class="card-body">
-          {{entry.body}}
-      </div>
+                <div id="collapse{{entry.id}}" class="collapse" aria-labelledby="heading{{entry.id}}" data-parent="#accordionExample">
+                    <div class="card-body">
+                        {{entry.body|safe}}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
-  </div>
-{% endfor %}
 </div>
 {% endblock content %}
