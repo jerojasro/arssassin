@@ -67,15 +67,17 @@ def entry_pub_date(fpe):
 
     return entry_ts
 
-def entry_body(fpe):
-    if 'content' not in fpe:
-        return ''
 
-    for content_version in fpe.content:
-        if content_version.type == 'text/html':
-            return content_version.value
+def entry_body(fpe):
+    if 'content' in fpe:
+        for content_version in fpe.content:
+            if content_version.type == 'text/html':
+                return content_version.value
+    elif 'summary_detail' in fpe:
+        return fpe.summary_detail.value
 
     return ''
+
 
 def create_from_fp_entry(feed, fpe):
 
