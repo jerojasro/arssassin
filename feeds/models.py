@@ -57,6 +57,16 @@ def as_dt(structtime):
     dt = datetime.fromtimestamp(mktime(structtime))
     return pytz.utc.localize(dt)
 
+
+def entry_pub_date(fpe):
+    entry_ts = now()
+    if 'updated_parsed' in fpe:
+        entry_ts = as_dt(fpe.updated_parsed)
+    if 'published_parsed' in fpe:
+        entry_ts = as_dt(fpe.published_parsed)
+
+    return entry_ts
+
 def entry_body(fpe):
     if 'content' not in fpe:
         return ''
@@ -68,15 +78,12 @@ def entry_body(fpe):
     return ''
 
 def create_from_fp_entry(feed, fpe):
-    entry_ts = now()
-    if 'updated_parsed' in fpe:
-        entry_ts = as_dt(fpe.updated_parsed)
 
     fe = FeedEntry(
         feed=feed,
         url=fpe.link,
         title=fpe.title,
-        published_at=entry_ts,
+        published_at=entry_pub_date(fpe),
         body=entry_body(fpe),
     )
 
