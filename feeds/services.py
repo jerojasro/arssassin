@@ -6,6 +6,10 @@ import feedparser
 
 def update_feed(feed):
     fp_feed = feedparser.parse(feed.url)
+    _add_only_new(feed, fp_feed)
+
+
+def _add_only_new(feed, fp_feed):
     already_seen_entry_urls = set(
         feed.entries.filter(url__in=[
             fp_entry.link for fp_entry in fp_feed['entries']
