@@ -29,29 +29,11 @@
                 </div>
 
                 <div id="collapse{{entry.id}}" class="collapse" aria-labelledby="heading{{entry.id}}" data-parent="#accordionExample">
-                    <div class="justify-content-md-center">
-                        <form class="feed-mark-unread" style="{% if not entry.read %}display: none{% endif %}" method="POST" action="{% url 'mark-entry-as-unread' entry.id %}">
-                             {% csrf_token %}
-                            <button data-entry_id="{{entry.id}}" class="btn btn-link feed-btn-unread" type="button">Mark as unread</button>
-                        </form>
-                        <form class="feed-mark-read" style="{% if entry.read %}display: none{% endif %}" method="POST" action="{% url 'mark-entry-as-read' entry.id %}">
-                             {% csrf_token %}
-                             <button data-entry_id="{{entry.id}}" class="btn btn-link feed-btn-read" type="button">Mark as read</button>
-                        </form>
-                    </div>
+                    {% include "feeds/entry_actions.html" %}
                     <div class="card-body">
                         {{entry.body|safe}}
                     </div>
-                    <div class="justify-content-md-center">
-                        <form class="feed-mark-unread" style="{% if not entry.read %}display: none{% endif %}" method="POST" action="{% url 'mark-entry-as-unread' entry.id %}">
-                             {% csrf_token %}
-                            <button data-entry_id="{{entry.id}}" class="btn btn-link feed-btn-unread" type="button">Mark as unread</button>
-                        </form>
-                        <form class="feed-mark-read" style="{% if entry.read %}display: none{% endif %}" method="POST" action="{% url 'mark-entry-as-read' entry.id %}">
-                             {% csrf_token %}
-                             <button data-entry_id="{{entry.id}}" class="btn btn-link feed-btn-read" type="button">Mark as read</button>
-                        </form>
-                    </div>
+                    {% include "feeds/entry_actions.html" %}
                 </div>
             </div>
             {% endfor %}
