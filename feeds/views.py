@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.http import Http404
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.shortcuts import render
@@ -18,6 +19,28 @@ def refresh_feed(request, feed_id):
     services.update_feed(get_object_or_404(Feed, id=feed_id))
     messages.add_message(request, messages.INFO, 'Updated')
     return redirect(reverse('feed-entries', args=[feed_id]))
+
+
+def _toggle_entry_read(request, entry_id, val):
+    if request.method != 'POST' or not request.is_ajax():
+        raise Http404()
+
+    entry = get_object_or_404(FeedEntry, id=entry_id)
+    entry.read = val
+    entry.save()
+    return JsonResponse({
+        'entry_id': entry.id,
+        'read': entry.read,
+    })
+
+
+def mark_entry_as_unread(request, entry_id):
+    return _toggle_entry_read(request, entry_id, False)
+
+
+def mark_entry_as_read(request, entry_id):
+    return _toggle_entry_read(request, entry_id, True)
+
 
 class FeedView(ListView):
     model = FeedEntry
