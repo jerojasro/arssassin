@@ -14,6 +14,7 @@ class Feed(models.Model):
     url = models.CharField(max_length=5000, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
     last_checked_at = models.DateTimeField(null=True)
+    last_entry_at = models.DateTimeField(null=True)
 
     tags = models.ManyToManyField(Tag, related_name='feeds')
 
