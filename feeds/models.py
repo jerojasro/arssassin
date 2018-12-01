@@ -14,7 +14,7 @@ class Feed(models.Model):
     url = models.CharField(max_length=5000, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
     last_checked_at = models.DateTimeField(null=True)
-    last_entry_at = models.DateTimeField(null=True)
+    last_entry_at = models.DateTimeField(null=True, db_index=True)
 
     tags = models.ManyToManyField(Tag, related_name='feeds')
 
@@ -41,7 +41,7 @@ class FeedEntry(models.Model):
     )
     url = models.CharField(max_length=5000)
     created_at = models.DateTimeField(auto_now_add=True)
-    published_at = models.DateTimeField()
+    published_at = models.DateTimeField(db_index=True)
     title = models.CharField(max_length=500)
     body = models.TextField()
     read = models.BooleanField(default=False)
