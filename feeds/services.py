@@ -6,7 +6,14 @@ import feedparser
 
 def update_feed(feed):
     fp_feed = feedparser.parse(feed.url)
+
     _add_only_new(feed, fp_feed)
+
+    last_entry = feed.entries.all().order_by('-published_at').first()
+
+    feed.last_checked_at = now()
+    feed.last_entry_at = last_entry.published_at
+    feed.save()
 
 
 def _add_only_new(feed, fp_feed):
@@ -20,5 +27,3 @@ def _add_only_new(feed, fp_feed):
         if fp_entry.link in already_seen_entry_urls:
             continue
         create_from_fp_entry(feed, fp_entry)
-    feed.last_checked_at = now()
-    feed.save()
