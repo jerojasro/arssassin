@@ -7,4 +7,5 @@
          {% csrf_token %}
          <button data-entry_id="{{entry.id}}" class="btn btn-primary feed-btn-read" type="button">Mark as read</button>
     </form>
+    <a target="_blank" href="{{entry.url}}" class="btn btn-dark" onClick="$('#collapse{{entry.id}}').collapse('hide');">See on site</a>
 </div>
