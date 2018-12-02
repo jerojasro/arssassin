@@ -5,12 +5,19 @@ import pytz
 from django.db import models
 from django.utils.timezone import now
 
+from app.model_fields import TruncatingCharField
+
+
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
 
 
 class Feed(models.Model):
     name = models.CharField(max_length=500, unique=True)
+    title = TruncatingCharField(
+        max_length=500,
+        help_text='Title of the feed according to the feed author',
+    )
     url = models.CharField(max_length=5000, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
     last_checked_at = models.DateTimeField(null=True)

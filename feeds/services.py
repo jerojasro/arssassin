@@ -11,6 +11,7 @@ def update_feed(feed):
 
     last_entry = feed.entries.all().order_by('-published_at').first()
 
+    feed.title = fp_feed.feed.title
     feed.last_checked_at = now()
     feed.last_entry_at = last_entry.published_at
     feed.save()
