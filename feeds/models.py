@@ -19,6 +19,7 @@ class Feed(models.Model):
         help_text='Title of the feed according to the feed author',
     )
     url = models.CharField(max_length=5000, unique=True)
+    entries_unread = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     last_checked_at = models.DateTimeField(null=True)
     last_entry_at = models.DateTimeField(null=True, db_index=True)

@@ -26,8 +26,14 @@ def _toggle_entry_read(request, entry_id, val):
         raise Http404()
 
     entry = get_object_or_404(FeedEntry, id=entry_id)
+    if entry.read != val:
+        if val:
+            entry.feed.entries_unread -= 1
+        else:
+            entry.feed.entries_unread += 1
     entry.read = val
     entry.save()
+    entry.feed.save()
     return JsonResponse({
         'entry_id': entry.id,
         'read': entry.read,

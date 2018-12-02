@@ -10,10 +10,12 @@ def update_feed(feed):
     _add_only_new(feed, fp_feed)
 
     last_entry = feed.entries.all().order_by('-published_at').first()
+    unread_entries = feed.entries.filter(read=False).count()
 
     feed.title = fp_feed.feed.title
     feed.last_checked_at = now()
     feed.last_entry_at = last_entry.published_at
+    feed.entries_unread = unread_entries
     feed.save()
 
 
