@@ -20,9 +20,14 @@ def update_feed(feed):
 
 
 def _add_only_new(feed, fp_feed):
+    for entry in fp_feed.entries:
+        if 'link' not in entry:
+            entry['link'] = feed.url
+
     already_seen_entry_urls = set(
         feed.entries.filter(url__in=[
-            fp_entry.link for fp_entry in fp_feed['entries']
+            fp_entry.link
+            for fp_entry in fp_feed['entries']
         ]).values_list('url', flat=True)
     )
 
