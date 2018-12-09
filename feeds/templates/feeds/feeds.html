@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Feeds{% endblock %}
+
+{% block content %}
+<div class="row justify-content-md-center">
+{% for feed in object_list %}
+{% if forloop.counter0|divisibleby:"3" and not forloop.first %}
+</div>
+<div class="row justify-content-md-center">
+{% endif %}
+    <div class="col-lg-4 col-md-12">
+        <a href="{% url 'feed-entries' feed.id %}">
+            <div class="feed-card">
+                <span>
+                    {{feed.name}}
+                </span>
+                <span>
+                    ({{feed.entries_unread}})
+                </span><br/>
+                <span>
+                    {{feed.title}}
+                </span><br/>
+                <span>
+                    {{feed.last_entry_at|naturaltime}}
+                </span>
+            </div>
+        </a>
+    </div>
+{% endfor %}
+</div>
+{% endblock content %}
+
+{% block bootstrap4_extra_head %}
+<style>
+.feed-card {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    border-style: dotted;
+    padding: 0.3em;
+}
+</style>
+{% endblock %}
+

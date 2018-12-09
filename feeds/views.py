@@ -61,3 +61,12 @@ class FeedView(ListView):
     def get_queryset(self):
         feed = get_object_or_404(Feed, id=self.kwargs['feed_id'])
         return feed.entries.order_by('read', '-published_at')
+
+
+class FeedsView(ListView):
+    model = Feed
+    paginate_by = 100
+    template_name = 'feeds/feeds.html'
+
+    def get_queryset(self):
+        return Feed.objects.all().order_by('-entries_unread')
