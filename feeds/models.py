@@ -78,14 +78,18 @@ def entry_pub_date(fpe):
 
 
 def entry_body(fpe):
+    body = ''
     if 'content' in fpe:
         for content_version in fpe.content:
             if content_version.type == 'text/html':
-                return content_version.value
+                body = content_version.value
     elif 'summary_detail' in fpe:
-        return fpe.summary_detail.value
+        body = fpe.summary_detail.value
 
-    return ''
+    if body:
+        return body
+
+    return '<a href="{}">See on site</a>'.format(fpe.link)
 
 
 def create_from_fp_entry(feed, fpe):
