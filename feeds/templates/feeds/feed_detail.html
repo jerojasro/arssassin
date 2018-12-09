@@ -68,6 +68,7 @@ function toggle_read_status(data, http_status, jqHXR) {
 $(function() {
     $('.feed-btn-read').on("click", post_read_status_form);
     $('.feed-btn-unread').on("click", post_read_status_form);
+    $('img').addClass('img-fluid');
 });
 </script>
 {% endblock %}
