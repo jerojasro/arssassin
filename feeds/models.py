@@ -61,6 +61,18 @@ class FeedEntry(models.Model):
             models.Index(fields=['read', 'created_at'])
         ]
 
+    def set_read_as(self, val):
+        if self.read == val:
+            return
+
+        if val:
+            self.feed.entries_unread -= 1
+        else:
+            self.feed.entries_unread += 1
+        self.read = val
+        self.save()
+        self.feed.save()
+
 
 def as_dt(structtime):
     dt = datetime.fromtimestamp(mktime(structtime))
