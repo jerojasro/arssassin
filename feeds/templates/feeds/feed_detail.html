@@ -5,13 +5,19 @@
 
 {% block content %}
 <div class="row justify-content-md-center">
-    <div class="col-md-10">
+    <div class="col-md-8">
         {{feed.name}}, last update: {{feed.last_checked_at|naturaltime}}
     </div>
-    <div class="col-md-2">
+    <div class="col-md-1">
         <form method="POST" action="{% url 'refresh-feed' feed.id %}">
              {% csrf_token %}
             <input type="submit" class="btn" value="Update"/>
+        </form>
+    </div>
+    <div class="col-md-1">
+        <form method="POST" action="{% url 'mark-feed-as-read' feed.id %}">
+             {% csrf_token %}
+            <input type="submit" class="btn btn-warning" value="Mark as read"/>
         </form>
     </div>
 </div>

@@ -42,6 +42,12 @@ def mark_entry_as_read(request, entry_id):
     return _toggle_entry_read(request, entry_id, True)
 
 
+def mark_all_as_read(request, feed_id):
+    feed = get_object_or_404(Feed, id=feed_id)
+    feed.mark_as_read()
+    return redirect(reverse('feed-entries', args=[feed_id]))
+
+
 class FeedView(ListView):
     model = FeedEntry
     paginate_by = 10

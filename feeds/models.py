@@ -26,6 +26,11 @@ class Feed(models.Model):
 
     tags = models.ManyToManyField(Tag, related_name='feeds')
 
+    def mark_as_read(self):
+        self.entries_unread = 0
+        self.save()
+        self.entries.filter(read=False).update(read=True)
+
 
 class FeedCheckResult(models.Model):
     feed = models.ForeignKey(
