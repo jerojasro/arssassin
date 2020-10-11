@@ -31,6 +31,12 @@ class Feed(models.Model):
         self.save()
         self.entries.filter(read=False).update(read=True)
 
+    def __str__(self):
+        return f'{self.name} - {self.title}'
+
+    class Meta:
+        ordering = ['name']
+
 
 class FeedCheckResult(models.Model):
     feed = models.ForeignKey(

@@ -27,11 +27,10 @@
             {% for entry in object_list %}
             <div class="card card{{entry.id}} {% if not entry.read %}feed-unread-entry{% endif %}">
                 <div class="card-header" id="heading{{entry.id}}">
-                    <h5 class="mb-0">
                         <button class="btn btn-link feed-entry-title" type="button" data-toggle="collapse" data-target="#collapse{{entry.id}}" aria-expanded="true" aria-controls="collapse{{entry.id}}">
-                            {{entry.title}}
+                            <div class="entry-date-container">{{entry.published_at|naturaltime}}</div>
+                            <div class="entry-title-container">{{entry.title}}</div>
                         </button>
-                    </h5>
                 </div>
 
                 <div id="collapse{{entry.id}}" class="collapse" aria-labelledby="heading{{entry.id}}" data-parent="#accordionExample">
@@ -81,17 +80,27 @@ $(function() {
 
 {% block bootstrap4_extra_head %}
 <style>
-  .feed-unread-entry .feed-entry-title {
-      font-weight: bold;
-  }
-  form.feed-mark-unread {
+.feed-unread-entry .entry-title-container {
+    font-weight: bold;
+}
+form.feed-mark-unread {
     display: inline;
-  }
-  form.feed-mark-read {
+}
+form.feed-mark-read {
     display: inline;
-  }
-  blockquote {
-      margin-left: 2em;
-  }
+}
+.entry-title-container {
+    white-space: normal;
+    text-align: left;
+}
+.entry-date-container {
+    white-space: normal;
+    color: black;
+    text-align: left;
+    font-size: 0.8rem;
+}
+blockquote {
+    margin-left: 2em;
+}
 </style>
 {% endblock %}
