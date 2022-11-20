@@ -69,7 +69,8 @@ class FeedEntry(models.Model):
 
     class Meta:
         indexes = [
-            models.Index(fields=['read', 'created_at'])
+            models.Index(fields=['read', 'published_at']),
+            models.Index(fields=['feed', 'read'])
         ]
 
     def set_read_as(self, val):
