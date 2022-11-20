@@ -1,7 +1,7 @@
 Django==2.2.4
 django-bootstrap4==0.0.7
 
-feedparser==5.2.1
+feedparser==6.0.2
 ipython
 pytz==2018.7
 sgmllib3k==1.0.0

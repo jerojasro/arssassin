@@ -115,8 +115,7 @@ def entry_body(fpe):
     return '<a href="{}">See on site</a>'.format(fpe.link)
 
 
-def create_from_fp_entry(feed, fpe):
-
+def create_from_fp_entry(feed: Feed, fpe):
     fe = FeedEntry(
         feed=feed,
         url=fpe.link,
